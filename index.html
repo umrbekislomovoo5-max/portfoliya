@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Junior Backend Developer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- AOS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-logo-text">ISLOMOV UMBREK</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-text">Initializing experience...</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor cursor-dot" id="cursorDot"></div>
+  <div class="cursor cursor-ring" id="cursorRing"></div>
+
+  <!-- Background Elements -->
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo" aria-label="Islomov Umbrek home">ISLOMOV UMBREK</a>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="num">01.</span>Haqimda</a></li>
+      <li><a href="#portfolio"><span class="num">02.</span>Portfolio</a></li>
+      <li><a href="#skills"><span class="num">03.</span>Skills</a></li>
+      <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav show-mobile" id="mobileNav">
+    <a href="#about"     onclick="closeMobile()">Haqimda</a>
+    <a href="#stats"     onclick="closeMobile()">Statistika</a>
+    <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+    <a href="#skills"    onclick="closeMobile()">Skills</a>
+    <a href="#contact"   onclick="closeMobile()">Bog'lanish</a>
+  </div>
+
+  <!-- SVG Gradient Defs -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#38bdf8"/>
+        <stop offset="100%" style="stop-color:#0ea5e9"/>
+      </linearGradient>
+      <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#c026d3"/>
+        <stop offset="100%" style="stop-color:#9333ea"/>
+      </linearGradient>
+      <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#4ade80"/>
+        <stop offset="100%" style="stop-color:#22c55e"/>
+      </linearGradient>
+      <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#fb923c"/>
+        <stop offset="100%" style="stop-color:#f97316"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Available for work &nbsp;·&nbsp; Remote Worldwide
+      </div>
+      <h1 class="hero-name">
+        <div class="glitch-text" data-text="ISLOMOV UMBREK">ISLOMOV UMBREK</div>
+      </h1>
+      <h1 class="hero-name" style="margin-bottom: 28px;">
+        <span style="color: var(--text-muted); font-weight: 400; font-size: 0.8em;"></span>
+      </h1>
+      <div class="hero-role">
+        <span style="color: var(--text-muted)">></span>
+        <span id="typedText"></span>
+        <span class="typed-cursor"></span>
+      </div>
+      <p class="hero-desc">
+        Murakkab backend tizimlar yaratishga ixtisoslashgan Junior Backend Developer. 
+        API lar, ma'lumotlar bazasi va server qismida ishlashni yoqtiraman — 
+        har bir loyihada ishonchlilik va tezkorlikni birlashtiraman.
+      </p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn btn-primary magnetic">
+          Proyektlarni ko'rish
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-outline magnetic">
+          Bog'lanish
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3D Sphere -->
+    <div class="hero-visual">
+      <div class="hero-sphere">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="sphere-core"></div>
+        <div class="particle-field" id="particleField"></div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      Scroll to explore
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MARQUEE ═══════════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee">
+      <div class="marquee-item"><span class="dot"></span>Node.js</div>
+      <div class="marquee-item"><span class="dot"></span>Express.js</div>
+      <div class="marquee-item"><span class="dot"></span>MongoDB</div>
+      <div class="marquee-item"><span class="dot"></span>PostgreSQL</div>
+      <div class="marquee-item"><span class="dot"></span>Redis</div>
+      <div class="marquee-item"><span class="dot"></span>Docker</div>
+      <div class="marquee-item"><span class="dot"></span>API Architecture</div>
+      <div class="marquee-item"><span class="dot"></span>JWT</div>
+      <div class="marquee-item"><span class="dot"></span>Security</div>
+      <div class="marquee-item"><span class="dot"></span>Cloud</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span class="dot"></span>Node.js</div>
+      <div class="marquee-item"><span class="dot"></span>Express.js</div>
+      <div class="marquee-item"><span class="dot"></span>MongoDB</div>
+      <div class="marquee-item"><span class="dot"></span>PostgreSQL</div>
+      <div class="marquee-item"><span class="dot"></span>Redis</div>
+      <div class="marquee-item"><span class="dot"></span>Docker</div>
+      <div class="marquee-item"><span class="dot"></span>API Architecture</div>
+      <div class="marquee-item"><span class="dot"></span>JWT</div>
+      <div class="marquee-item"><span class="dot"></span>Security</div>
+      <div class="marquee-item"><span class="dot"></span>Cloud</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ STATS ═══════════════════ -->
+  <section id="stats" style="padding: 80px 0;">
+    <div class="container">
+      <div class="stats-grid" data-aos="fade-up" data-aos-delay="0">
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-num" data-count="1">0</div>
+          <div class="stat-label">Yil Tajriba</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-num" data-count="1">0</div>
+          <div class="stat-label">Yakunlangan Loyihalar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-num" data-count="0">0</div>
+          <div class="stat-label">Baxtli Mijozlar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">☕</div>
+          <div class="stat-num" data-count="9999">0</div>
+          <div class="stat-label">Qahva Ichildi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <div class="about-strip" id="about">
+    <div class="about-inner">
+      <div class="about-left" data-aos="fade-right" data-aos-duration="800">
+        <div class="section-label">Haqimda</div>
+        <h2>
+          Kod yozuvchi <span class="accent" style="background: linear-gradient(135deg,var(--neon-blue),var(--neon-purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Junior Backend Developer</span>
+        </h2>
+        <p>
+          Men backend developper sifatida kodning server qismi juda qiziq, ayniqsa yechiladigan algoritmlar, murakkab tarmoqlar va tizimlar.
+        </p>
+        <p>
+          Hozirda Najot Ta'limda dasturning backend qismini o'rganyapman.
+        </p>
+        <a href="#contact" class="btn btn-outline magnetic" style="display:inline-flex; margin-top: 24px; cursor: none;">
+          Resumeni yuklab olish
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+        </a>
+      </div>
+      <div class="about-right" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-info">
+            <strong>Junior Backend Developer</strong>
+            <span>TechCorp Inc. • 2022 – Hozir</span>
+            <p>socket.io  express  mongo.db orqali real time chat yaratdim.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot purple"></div>
+          <div class="timeline-info">
+            <strong>Junior Backend Developer & API Designer</strong>
+            <span>DigitalAgency • 2020 – 2022</span>
+            <p>30+ klientlar uchun premium landing page va web-ilovalar ishlab chiqdim.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-info">
+            <strong>Junior Backend Developer</strong>
+            <span>StartupXYZ • 2019 – 2020</span>
+            <p>Birinchi real proyektlarim — Vue.js bilan SPA ilovalar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
+  <section id="portfolio" style="padding: 120px 0;">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Tanlangan <span class="accent">Ishlarim</span></h2>
+      </div>
+
+      <div class="portfolio-showcase" data-aos="fade-up" data-aos-delay="100" style="margin-top: 0; margin-bottom: 0;">
+        <h3 style="color: var(--neon-blue); font-size: 1.5em; margin-bottom: 20px; font-family: Orbitron, sans-serif; font-weight: 600;">Web Socket Chat Loyiha</h3>
+        <img src="image.png" alt="Portfolio showcase" style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 255, 0.2); display: block; margin-bottom: 0;">
+      </div>
+
+      <div class="portfolio-grid" style="margin-top: 40px;">
+
+        <!-- Card 1 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-1-bg">
+                  <span class="emoji">🛸</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">SaaS Platform</div>
+                <div class="card-title">NebulaDB Dashboard</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">NebulaDB Dashboard</div>
+                <p class="back-desc">Real-time ma'lumotlar vizualizatsiyasi uchun enterprise lyeveldagi analitik dashboard. 1M+ yozuvlarni live ko'rsatish imkoniyati.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag blue">React</span>
+                <span class="tech-tag blue">TypeScript</span>
+                <span class="tech-tag purple">D3.js</span>
+                <span class="tech-tag green">WebSocket</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-2-bg">
+                  <span class="emoji">🎨</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">Design Tool</div>
+                <div class="card-title">ChromaStudio Pro</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">ChromaStudio Pro</div>
+                <p class="back-desc">Brauzerda ishlaydigan professional grafik editor. Canvas API va WebGL orqali real-time effektlar va filtrlar.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag purple">Canvas API</span>
+                <span class="tech-tag blue">WebGL</span>
+                <span class="tech-tag green">Rust/WASM</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-3-bg">
+                  <span class="emoji">🌿</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">E-Commerce</div>
+                <div class="card-title">GreenLeaf Store</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">GreenLeaf Store</div>
+                <p class="back-desc">Ekologik mahsulotlar uchun premium e-commerce platforma. Lighthouse skori 99/100. Next.js App Router bilan qurilgan.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag green">Next.js 14</span>
+                <span class="tech-tag blue">Stripe</span>
+                <span class="tech-tag purple">Prisma</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-4-bg">
+                  <span class="emoji">🔥</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">Mobile App</div>
+                <div class="card-title">FlameChat</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">FlameChat</div>
+                <p class="back-desc">Real-time messenjer ilova. End-to-end encryption, 3D avatar tizimi va AR emoji reaksiyalari bilan.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag blue">React Native</span>
+                <span class="tech-tag purple">Socket.io</span>
+                <span class="tech-tag green">Three.js</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-5-bg">
+                  <span class="emoji">🤖</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">AI Tool</div>
+                <div class="card-title">CortexAI Interface</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">CortexAI Interface</div>
+                <p class="back-desc">GPT-4 va Stable Diffusion bilan integratsiyalangan AI assistant. Stream output va multimedia generation.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag blue">OpenAI API</span>
+                <span class="tech-tag purple">Stream</span>
+                <span class="tech-tag green">Vercel AI</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="flip-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="card-img">
+                <div class="card-img-bg project-6-bg">
+                  <span class="emoji">🌐</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-tag">3D Web</div>
+                <div class="card-title">VerseMeta World</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div>
+                <div class="back-title">VerseMeta World</div>
+                <p class="back-desc">Brauzerda ishlaydigan 3D metaverse tajribasi. Three.js va WebXR orqali VR support. Multi-user realtime.</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag blue">Three.js</span>
+                <span class="tech-tag purple">WebXR</span>
+                <span class="tech-tag green">Rapier Physics</span>
+              </div>
+              <div class="back-links">
+                <a href="#" class="link-btn live">🔗 Live Demo</a>
+                <a href="#" class="link-btn code">{ } Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════ SKILLS ═══════════════════ -->
+  <section id="skills" style="padding: 120px 0;">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-label">Ko'nikmalar</div>
+        <h2 class="section-title">Texnik <span class="accent">Arsenal</span></h2>
+      </div>
+
+      <div class="skills-layout">
+        <!-- Circular Skills -->
+        <div data-aos="fade-right" data-aos-duration="800">
+          <div class="circular-skills" id="circularSkills">
+            <div class="skill-circle">
+              <div class="circle-wrap">
+                <svg class="circle-svg" viewBox="0 0 100 100">
+                  <circle class="circle-track" cx="50" cy="50" r="45"/>
+                  <circle class="circle-fill blue" cx="50" cy="50" r="45" data-pct="95"/>
+                </svg>
+                <div class="circle-inner">
+                  <div class="circle-num">95</div>
+                  <div class="circle-label-small">%</div>
+                </div>
+              </div>
+              <div class="skill-name">React.js</div>
+            </div>
+            <div class="skill-circle">
+              <div class="circle-wrap">
+                <svg class="circle-svg" viewBox="0 0 100 100">
+                  <circle class="circle-track" cx="50" cy="50" r="45"/>
+                  <circle class="circle-fill purple" cx="50" cy="50" r="45" data-pct="88"/>
+                </svg>
+                <div class="circle-inner">
+                  <div class="circle-num">88</div>
+                  <div class="circle-label-small">%</div>
+                </div>
+              </div>
+              <div class="skill-name">TypeScript</div>
+            </div>
+            <div class="skill-circle">
+              <div class="circle-wrap">
+                <svg class="circle-svg" viewBox="0 0 100 100">
+                  <circle class="circle-track" cx="50" cy="50" r="45"/>
+                  <circle class="circle-fill green" cx="50" cy="50" r="45" data-pct="92"/>
+                </svg>
+                <div class="circle-inner">
+                  <div class="circle-num">92</div>
+                  <div class="circle-label-small">%</div>
+                </div>
+              </div>
+              <div class="skill-name">CSS/SASS</div>
+            </div>
+            <div class="skill-circle">
+              <div class="circle-wrap">
+                <svg class="circle-svg" viewBox="0 0 100 100">
+                  <circle class="circle-track" cx="50" cy="50" r="45"/>
+                  <circle class="circle-fill orange" cx="50" cy="50" r="45" data-pct="80"/>
+                </svg>
+                <div class="circle-inner">
+                  <div class="circle-num">80</div>
+                  <div class="circle-label-small">%</div>
+                </div>
+              </div>
+              <div class="skill-name">Three.js</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tag Cloud + Bars -->
+        <div data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+          <div class="skill-tags-section">
+            <h3>Texnologiyalar</h3>
+            <div class="tag-cloud">
+              <span class="skill-tag s-blue">React.js</span>
+              <span class="skill-tag s-purple">Next.js</span>
+              <span class="skill-tag s-blue">TypeScript</span>
+              <span class="skill-tag s-green">Node.js</span>
+              <span class="skill-tag s-orange">GraphQL</span>
+              <span class="skill-tag s-purple">Framer Motion</span>
+              <span class="skill-tag s-blue">GSAP</span>
+              <span class="skill-tag s-green">Tailwind CSS</span>
+              <span class="skill-tag s-orange">Three.js</span>
+              <span class="skill-tag s-blue">Vue.js</span>
+              <span class="skill-tag s-purple">Figma</span>
+              <span class="skill-tag s-green">Docker</span>
+              <span class="skill-tag s-blue">PostgreSQL</span>
+              <span class="skill-tag s-orange">Redis</span>
+              <span class="skill-tag s-purple">WebGL</span>
+              <span class="skill-tag s-green">AWS</span>
+            </div>
+          </div>
+
+          <div class="skill-bars" id="skillBars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-bar-name">Backend Development</span>
+                <span class="skill-bar-pct">95%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill bar-blue" data-w="95"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-bar-name">UI/UX Design</span>
+                <span class="skill-bar-pct">90%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill bar-purple" data-w="90"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-bar-name">Backend / API</span>
+                <span class="skill-bar-pct">78%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill bar-green" data-w="78"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-bar-name">3D / WebGL / Animation</span>
+                <span class="skill-bar-pct">82%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill bar-blue" data-w="82"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span class="skill-bar-name">DevOps / Cloud</span>
+                <span class="skill-bar-pct">70%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill bar-purple" data-w="70"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <section id="contact" style="padding: 120px 0 160px;">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-label">Bog'lanish</div>
+        <h2 class="section-title">Loyiha <span class="accent">Muhokamasi</span></h2>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Info -->
+        <div data-aos="fade-right" data-aos-duration="800">
+          <div class="contact-info">
+            <h3>Keling, birgalikda <span class="accent" style="background: linear-gradient(135deg,var(--neon-blue),var(--neon-purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">ajoyib narsa</span> yarataylik</h3>
+            <p>Yangi loyiha, imkoniyat yoki shunchaki salomlashish uchun murojaat qiling. Doim yangi qiziqarli loyihalarga ochiqman.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:hello@devfolio.uz" class="contact-link">
+              <div class="c-icon blue">📧</div>
+              hello@devfolio.uz
+            </a>
+            <a href="https://t.me/devfolio" class="contact-link">
+              <div class="c-icon purple">✈️</div>
+              @devfolio
+            </a>
+            <a href="https://github.com/devfolio" class="contact-link">
+              <div class="c-icon green">💻</div>
+              github.com/devfolio
+            </a>
+            <a href="https://linkedin.com/in/devfolio" class="contact-link">
+              <div class="c-icon blue">🔗</div>
+              linkedin.com/in/devfolio
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+          <div class="glass-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ismingiz</label>
+                <input type="text" placeholder="Islomov Umbrek" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="ism@email.com" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+              <label>Xizmat turi</label>
+              <select>
+                <option value="" disabled selected>Xizmatni tanlang</option>
+                <option>Landing Page / Portfolio</option>
+                <option>SaaS / Web Application</option>
+                <option>UI/UX Design</option>
+                <option>3D / Interactive Web</option>
+                <option>Mobile App (React Native)</option>
+                <option>Konsultatsiya</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Xabar</label>
+              <textarea placeholder="Loyihangiz haqida qisqacha yozing..."></textarea>
+            </div>
+            <div class="form-submit">
+              <button class="btn-send magnetic" type="button">
+                Xabar yuborish
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">DEVFOLIO</div>
+    <div class="footer-copy">
+      © 2024 Islomov Umbrek. Built with <span>♥</span> and lots of ☕
+    </div>
+    <div class="footer-socials">
+      <a href="#" class="social-link" title="GitHub">⚡</a>
+      <a href="#" class="social-link" title="LinkedIn">in</a>
+      <a href="#" class="social-link" title="Telegram">✈</a>
+      <a href="#" class="social-link" title="Dribbble">🎨</a>
+    </div>
+  </footer>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
